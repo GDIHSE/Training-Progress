@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Strength + Runs Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .card { border:1px solid #ccc; border-radius:8px; padding:16px; margin:12px 0; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th,td { border:1px solid #eee; padding:8px; text-align:left; }
+    .right{text-align:right;}
+  </style>
+</head>
+<body>
+  <h1>Strength + Runs Tracker</h1>
+  <div class="card">
+    <h2>Lifts</h2>
+    <label>Date <input type="date" id="w_date"></label>
+    <label>Exercise <input type="text" id="w_ex"></label>
+    <label>Reps <input type="number" id="w_reps" value="6"></label>
+    <label>Weight (kg) <input type="number" id="w_w" value="60"></label>
+    <button onclick="addLift()">Add</button>
+    <table id="w_table"><thead><tr><th>Date</th><th>Exercise</th><th>Reps</th><th>Weight</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Runs</h2>
+    <label>Date <input type="date" id="r_date"></label>
+    <label>Distance km <input type="number" id="r_km" value="5"></label>
+    <label>Minutes <input type="number" id="r_min" value="30"></label>
+    <button onclick="addRun()">Add</button>
+    <table id="r_table"><thead><tr><th>Date</th><th>Km</th><th>Minutes</th></tr></thead><tbody></tbody></table>
+  </div>
+<script>
+let lifts = JSON.parse(localStorage.getItem("lifts")||"[]");
+let runs = JSON.parse(localStorage.getItem("runs")||"[]");
+
+function render(){
+  let wt = document.querySelector("#w_table tbody"); wt.innerHTML="";
+  lifts.forEach(l=>{
+    let tr=document.createElement("tr");
+    tr.innerHTML=`<td>${l.d}</td><td>${l.e}</td><td class="right">${l.r}</td><td class="right">${l.w}</td>`;
+    wt.appendChild(tr);
+  });
+  let rt=document.querySelector("#r_table tbody"); rt.innerHTML="";
+  runs.forEach(r=>{
+    let tr=document.createElement("tr");
+    tr.innerHTML=`<td>${r.d}</td><td class="right">${r.km}</td><td class="right">${r.min}</td>`;
+    rt.appendChild(tr);
+  });
+}
+
+function addLift(){
+  lifts.push({d:document.getElementById("w_date").value,e:document.getElementById("w_ex").value,r:+document.getElementById("w_reps").value,w:+document.getElementById("w_w").value});
+  localStorage.setItem("lifts",JSON.stringify(lifts));
+  render();
+}
+function addRun(){
+  runs.push({d:document.getElementById("r_date").value,km:+document.getElementById("r_km").value,min:+document.getElementById("r_min").value});
+  localStorage.setItem("runs",JSON.stringify(runs));
+  render();
+}
+render();
+</script>
+</body>
+</html>
